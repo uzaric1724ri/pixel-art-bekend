@@ -4,6 +4,8 @@ import cors from 'cors'
 import authRouter from './routes/auth.js'
 import { errorHandler } from './errors.js'
 import picturesRouter from './routes/pictures.js'
+import http from 'node:http'
+import { setupWebSocket } from './ws.js'
 
 const app = express()
 
@@ -22,6 +24,9 @@ app.use(errorHandler)
 
 const PORT = 3000
 
-app.listen(PORT, () => {
+const server = http.createServer(app)
+setupWebSocket(server)
+
+server.listen(PORT, () => {
   console.log(`Server radi na http://localhost:${PORT}`)
 })
